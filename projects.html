@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio | Projects</title>
+  <link rel="stylesheet" href="style.css">
+  <script>
+    function addTask() {
+      let input = document.getElementById('taskInput');
+      let list = document.getElementById('taskList');
+      if(input.value.trim() !== "") {
+        let li = document.createElement('li');
+        li.textContent = input.value;
+        let delBtn = document.createElement('button');
+        delBtn.textContent = "❌";
+        delBtn.onclick = () => li.remove();
+        li.appendChild(delBtn);
+        list.appendChild(li);
+        input.value = "";
+      }
+    }
+    function calc(op) {
+      let a = parseFloat(document.getElementById('num1').value);
+      let b = parseFloat(document.getElementById('num2').value);
+      let result = document.getElementById('calcResult');
+      if(!isNaN(a) && !isNaN(b)) {
+        if(op==='+') result.textContent = a+b;
+        else if(op==='-') result.textContent = a-b;
+        else if(op==='*') result.textContent = a*b;
+        else if(op==='/') result.textContent = b!==0 ? a/b : "Error";
+      } else {
+        result.textContent = "Enter valid numbers";
+      }
+    }
+  </script>
+</head>
+<body>
+  <header>
+    <h1>My Projects</h1>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Me</a></li>
+        <li><a href="projects.html" class="active">Projects</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section id="todo">
+      <h2>📝 To-Do List (Interactive)</h2>
+      <input type="text" id="taskInput" placeholder="Enter a task">
+      <button onclick="addTask()">Add Task</button>
+      <ul id="taskList"></ul>
+    </section>
+
+    <section id="calc">
+      <h2>🧮 Calculator (Interactive)</h2>
+      <input type="number" id="num1" placeholder="First number">
+      <input type="number" id="num2" placeholder="Second number">
+      <br><br>
+      <button onclick="calc('+')">+</button>
+      <button onclick="calc('-')">-</button>
+      <button onclick="calc('*')">*</button>
+      <button onclick="calc('/')">/</button>
+      <p>Result: <span id="calcResult"></span></p>
+    </section>
+
+    <section id="weather">
+      <h2>🌤️ Weather App (Live Demo via Link)</h2>
+      <p>For a real-time weather app, check my hosted demo here:</p>
+      <p><a href="https://open-meteo.com/en" target="_blank">View Weather Demo</a></p>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 [Your Name]. All rights reserved.</p>
+  </footer>
+</body>
+</html>
